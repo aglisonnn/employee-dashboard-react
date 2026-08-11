@@ -1,11 +1,14 @@
 import { useState } from 'react';
 import CampoLogin from '../components/CampoLogin';
+import { useNavigate } from 'react-router';
 
 function Login() {
 
     const [email, setEmail] = useState('')
     const [senha, setSenha] = useState('')
     const [error, setError] = useState('')
+    const navigate = useNavigate()
+
 
     function enviarFormulario(event) {
         event.preventDefault()
@@ -27,6 +30,8 @@ function Login() {
         }
 
         setError('')
+        
+        navigate('/dashboard');
     }
 
     return (
