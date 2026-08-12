@@ -12,3 +12,15 @@ export async function buscarUsuarios() {
     return result.users
 
 }
+
+export async function buscarUsuarioPorId(id) {
+    const url = `https://dummyjson.com/users/${id}`
+
+    const response = await fetch(url)
+
+    if (!response.ok) {
+        throw new Error(`Status da resposta: ${response.status}`)
+    }
+
+    return response.json()
+}
