@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import { buscarUsuarios } from "../services/api"
 import { useNavigate } from "react-router"
+import GraficosUsuarios from "../components/GraficosUsuarios"
 import '../Dashboard.css'
 
 function Dashboard() {
@@ -227,6 +228,9 @@ function Dashboard() {
                     </article>
                 </div>
             </section>
+
+            <GraficosUsuarios usuarios={usuarios} />
+
             <section className="controles" aria-labelledby="controles-titulo">
                 <h2 id="controles-titulo">Pesquisar e filtrar</h2>
 
