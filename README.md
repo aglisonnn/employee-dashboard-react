@@ -111,7 +111,7 @@ Os estados do React armazenam apenas informações que mudam durante a interaç�
 
 ### Requisições isoladas em um serviço
 
-O acesso ao DummyJSON foi concentrado em `src/services/api.js`. O serviço verifica `response.ok`, transforma as respostas em JSON e permite que as páginas tratem carregamento, sucesso e erro de forma separadamente.
+O acesso ao DummyJSON foi concentrado em `src/services/api.js`. O serviço verifica `response.ok`, transforma as respostas em JSON e permite que as páginas tratem carregamento, sucesso e erro de forma separada.
 
 São utilizados os endpoints:
 
