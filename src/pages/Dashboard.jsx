@@ -7,6 +7,15 @@ function Dashboard() {
     const [usuarios, setUsuarios] = useState([])
     const [carregando, setCarregando] = useState(true)
     const [error, setError] = useState('')
+    const [busca, setBusca] = useState('')
+    const [genero, setGenero] = useState('')
+    const [idadeMinima, setIdadeMinima] = useState('')
+    const [idadeMaxima, setIdadeMaxima] = useState('')
+    const [empresaSelecionada, setEmpresaSelecionada] = useState('')
+    const [estadoSelecionado, setEstadoSelecionado] = useState('')
+    const [campoOrdenacao, setCampoOrdenacao] = useState('nome')
+    const [direcaoOrdenacao, setDirecaoOrdenacao] = useState('asc')
+    const [paginaAtual, setPaginaAtual] = useState(1)
 
     useEffect(() => {
         async function carregarUsuarios() {
@@ -64,6 +73,8 @@ function Dashboard() {
         return maisJovem
     }, null)
 
+    const itensPorPagina = 10
+
     const colunas = [
         'Foto',
         'Nome Completo',
@@ -77,6 +88,103 @@ function Dashboard() {
         'Sexo',
         'Idade',
     ]
+
+    const empresas = [
+        ...new Set(usuarios.map((usuario) => usuario.company.name)),
+    ].sort((empresaA, empresaB) => empresaA.localeCompare(empresaB))
+
+    const estados = [
+        ...new Set(usuarios.map((usuario) => usuario.address.state)),
+    ].sort((estadoA, estadoB) => estadoA.localeCompare(estadoB))
+
+    const termoBusca = busca.trim().toLowerCase()
+
+    const usuariosFiltrados = usuarios.filter((usuario) => {
+
+        const nomeCompleto =
+            `${usuario.firstName} ${usuario.lastName}`.toLowerCase()
+
+        const email = usuario.email.toLowerCase()
+
+        const empresa = usuario.company.name.toLowerCase()
+
+        const correspondeBusca =
+            nomeCompleto.includes(termoBusca) ||
+            email.includes(termoBusca) ||
+            empresa.includes(termoBusca)
+
+        const correspondeGenero =
+            genero === '' || usuario.gender === genero
+
+        const correspondeMinima =
+            idadeMinima === '' || usuario.age >= Number(idadeMinima)
+
+        const correspondeMaxima =
+            idadeMaxima === '' || usuario.age <= Number(idadeMaxima)
+
+        const correspondeEmpresa =
+            empresaSelecionada === '' ||
+            usuario.company.name === empresaSelecionada
+
+        const correspondeEstado =
+            estadoSelecionado === '' ||
+            usuario.address.state === estadoSelecionado
+
+        return (
+            correspondeBusca &&
+            correspondeGenero &&
+            correspondeMinima &&
+            correspondeMaxima &&
+            correspondeEmpresa &&
+            correspondeEstado
+        )
+    })
+
+    const usuariosOrdenados = [...usuariosFiltrados].sort(
+        (usuarioA, usuarioB) => {
+            let valorA
+            let valorB
+
+            if (campoOrdenacao === 'nome') {
+                valorA = `${usuarioA.firstName} ${usuarioA.lastName}`
+                valorB = `${usuarioB.firstName} ${usuarioB.lastName}`
+            } else if (campoOrdenacao === 'idade') {
+                valorA = usuarioA.age
+                valorB = usuarioB.age
+            } else if (campoOrdenacao === 'empresa') {
+                valorA = usuarioA.company.name
+                valorB = usuarioB.company.name
+            } else {
+                valorA = usuarioA.address.city
+                valorB = usuarioB.address.city
+            }
+
+            let comparacao
+
+            if (typeof valorA === 'string') {
+                comparacao = valorA.localeCompare(valorB)
+            } else {
+                comparacao = valorA - valorB
+            }
+
+            return direcaoOrdenacao === 'asc'
+                ? comparacao
+                : -comparacao
+        }
+    )
+
+    const totalPaginas = Math.max(
+        1,
+        Math.ceil(usuariosOrdenados.length / itensPorPagina)
+    )
+
+    const indiceInicial = (paginaAtual - 1) * itensPorPagina
+    const indiceFinal = indiceInicial + itensPorPagina
+
+    const usuariosPaginados = usuariosOrdenados.slice(
+        indiceInicial,
+        indiceFinal
+    )
 
     return (
         <main className="dashboard">
@@ -117,8 +225,144 @@ function Dashboard() {
                     </article>
                 </div>
             </section>
+            <section className="controles" aria-labelledby="controles-titulo">
+                <h2 id="controles-titulo">Pesquisar e filtrar</h2>
+
+                <div className="controles-grid">
+                    <div className="controle-campo controle-busca">
+                        <label htmlFor="busca">Pesquisar usuários</label>
+                        <input
+                            id="busca"
+                            type="search"
+                            value={busca}
+                            onChange={(event) => {
+                                setBusca(event.target.value)
+                                setPaginaAtual(1)
+                            }}
+                            placeholder="Nome, e-mail ou empresa"
+                        />
+                    </div>
+
+                    <div className="controle-campo">
+                        <label htmlFor="genero">Gênero</label>
+                        <select
+                            id="genero"
+                            value={genero}
+                            onChange={(event) => {
+                                setGenero(event.target.value)
+                                setPaginaAtual(1)
+                            }}
+                        >
+                            <option value="">Todos</option>
+                            <option value="male">Homens</option>
+                            <option value="female">Mulheres</option>
+                        </select>
+                    </div>
+
+                    <div className="controle-campo">
+                        <label htmlFor="idade-minima">Idade mínima</label>
+                        <input
+                            id="idade-minima"
+                            type="number"
+                            min="0"
+                            value={idadeMinima}
+                            onChange={(event) => {
+                                setIdadeMinima(event.target.value)
+                                setPaginaAtual(1)
+                            }}
+                        />
+                    </div>
+
+                    <div className="controle-campo">
+                        <label htmlFor="idade-maxima">Idade máxima</label>
+                        <input
+                            id="idade-maxima"
+                            type="number"
+                            min="0"
+                            value={idadeMaxima}
+                            onChange={(event) => {
+                                setIdadeMaxima(event.target.value)
+                                setPaginaAtual(1)
+                            }}
+                        />
+                    </div>
+
+                    <div className="controle-campo">
+                        <label htmlFor="empresa">Empresa</label>
+                        <select
+                            id="empresa"
+                            value={empresaSelecionada}
+                            onChange={(event) => {
+                                setEmpresaSelecionada(event.target.value)
+                                setPaginaAtual(1)
+                            }}
+                        >
+                            <option value="">Todas</option>
+                            {empresas.map((empresa) => (
+                                <option key={empresa} value={empresa}>
+                                    {empresa}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="controle-campo">
+                        <label htmlFor="estado">Estado</label>
+                        <select
+                            id="estado"
+                            value={estadoSelecionado}
+                            onChange={(event) => {
+                                setEstadoSelecionado(event.target.value)
+                                setPaginaAtual(1)
+                            }}
+                        >
+                            <option value="">Todos</option>
+                            {estados.map((estado) => (
+                                <option key={estado} value={estado}>
+                                    {estado}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+
+                    <div className="controle-campo">
+                        <label htmlFor="ordenar-por">Ordenar por</label>
+                        <select
+                            id="ordenar-por"
+                            value={campoOrdenacao}
+                            onChange={(event) => {
+                                setCampoOrdenacao(event.target.value)
+                                setPaginaAtual(1)
+                            }}
+                        >
+                            <option value="nome">Nome</option>
+                            <option value="idade">Idade</option>
+                            <option value="empresa">Empresa</option>
+                            <option value="cidade">Cidade</option>
+                        </select>
+                    </div>
+
+                    <div className="controle-campo">
+                        <label htmlFor="direcao">Direção</label>
+                        <select
+                            id="direcao"
+                            value={direcaoOrdenacao}
+                            onChange={(event) => {
+                                setDirecaoOrdenacao(event.target.value)
+                                setPaginaAtual(1)
+                            }}
+                        >
+                            <option value="asc">Crescente</option>
+                            <option value="desc">Decrescente</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
 
             <section className="usuarios-section" aria-labelledby="usuarios-titulo">
+                <h2 id="usuarios-titulo">
+                    Usuários encontrados: {usuariosOrdenados.length}
+                </h2>
                 <div className="tabela-container">
                     <table className="tabela-usuarios">
                         <thead>
@@ -131,34 +375,63 @@ function Dashboard() {
                             </tr>
                         </thead>
                         <tbody>
-                            {usuarios.map((usuario) => {
-
-                                const nomeCompleto = `${usuario.firstName} ${usuario.lastName}`
-
-                                return (<tr key={usuario.id}>
-                                    <td>
-                                        <img
-                                            src={usuario.image}
-                                            alt={`Foto de ${usuario.firstName} ${usuario.lastName}`}
-                                            width="50"
-                                            height="50"
-                                        />
+                            {usuariosPaginados.length === 0 ? (
+                                <tr>
+                                    <td className="sem-resultados" colSpan={colunas.length}>
+                                        Nenhum usuário encontrado.
                                     </td>
-                                    <td >{nomeCompleto}</td>
-                                    <td >{usuario.username}</td>
-                                    <td >{usuario.email}</td>
-                                    <td >{usuario.phone}</td>
-                                    <td >{usuario.company.name}</td>
-                                    <td >{usuario.company.title}</td>
-                                    <td >{usuario.address.city}</td>
-                                    <td >{usuario.address.state}</td>
-                                    <td >{usuario.gender}</td>
-                                    <td >{usuario.age}</td>
                                 </tr>
-                                )
-                            })}
+                            ) : (
+                                usuariosPaginados.map((usuario) => {
+
+                                    const nomeCompleto = `${usuario.firstName} ${usuario.lastName}`
+
+                                    return (<tr key={usuario.id}>
+                                        <td>
+                                            <img
+                                                src={usuario.image}
+                                                alt={`Foto de ${usuario.firstName} ${usuario.lastName}`}
+                                                width="50"
+                                                height="50"
+                                            />
+                                        </td>
+                                        <td >{nomeCompleto}</td>
+                                        <td >{usuario.username}</td>
+                                        <td >{usuario.email}</td>
+                                        <td >{usuario.phone}</td>
+                                        <td >{usuario.company.name}</td>
+                                        <td >{usuario.company.title}</td>
+                                        <td >{usuario.address.city}</td>
+                                        <td >{usuario.address.state}</td>
+                                        <td >{usuario.gender}</td>
+                                        <td >{usuario.age}</td>
+                                    </tr>
+                                    )
+                                })
+                            )}
                         </tbody>
                     </table>
+                    <nav className="paginacao" aria-label="Paginação dos usuários">
+                        <button
+                            type="button"
+                            disabled={paginaAtual === 1}
+                            onClick={() => setPaginaAtual((pagina) => pagina - 1)}
+                        >
+                            Anterior
+                        </button>
+
+                        <span>
+                            Página {paginaAtual} de {totalPaginas}
+                        </span>
+
+                        <button
+                            type="button"
+                            disabled={paginaAtual === totalPaginas}
+                            onClick={() => setPaginaAtual((pagina) => pagina + 1)}
+                        >
+                            Próxima
+                        </button>
+                    </nav>
                 </div>
             </section>
         </main>
