@@ -55,12 +55,14 @@ function UserDetail() {
 
             <section>
                 <h2>Dados pessoais</h2>
+                <p>Maiden name: {usuario.maidenName}</p>
                 <p>Idade: {usuario.age}</p>
                 <p>Data de nascimento: {usuario.birthDate}</p>
                 <p>Gênero: {usuario.gender}</p>
                 <p>Tipo sanguíneo: {usuario.bloodGroup}</p>
                 <p>Altura: {usuario.height} cm</p>
                 <p>Peso: {usuario.weight} kg</p>
+                <p>Cor dos olhos: {usuario.eyeColor}</p>
                 <p>Universidade: {usuario.university}</p>
             </section>
 
@@ -84,6 +86,7 @@ function UserDetail() {
                 <p>Nome: {usuario.company.name}</p>
                 <p>Departamento: {usuario.company.department}</p>
                 <p>Cargo: {usuario.company.title}</p>
+                <p>Endereço: {usuario.company.address.address}</p>
                 <p>Cidade: {usuario.company.address.city}</p>
                 <p>Estado: {usuario.company.address.state}</p>
             </section>
