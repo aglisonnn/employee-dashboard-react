@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react"
 import { buscarUsuarios } from "../services/api"
-import { useNavigate } from "react-router"
+import { Link, useNavigate } from "react-router"
 import GraficosUsuarios from "../components/GraficosUsuarios"
 import '../Dashboard.css'
 
@@ -206,7 +206,12 @@ function Dashboard() {
 
     return (
         <main className="dashboard">
-            <h1>Dashboard</h1>
+            <header className="dashboard-cabecalho">
+                <h1>Dashboard</h1>
+                <Link className="dashboard-voltar" to="/">
+                    ← Voltar ao login
+                </Link>
+            </header>
             <section className="resumo" aria-labelledby="resumo-titulo">
                 <h2 id="resumo-titulo">Resumo dos usuários</h2>
                 <div className="indicadores-grid">
