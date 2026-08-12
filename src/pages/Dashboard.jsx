@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react"
 import { buscarUsuarios } from "../services/api"
+import { useNavigate } from "react-router"
 import '../Dashboard.css'
 
 function Dashboard() {
@@ -16,6 +17,7 @@ function Dashboard() {
     const [campoOrdenacao, setCampoOrdenacao] = useState('nome')
     const [direcaoOrdenacao, setDirecaoOrdenacao] = useState('asc')
     const [paginaAtual, setPaginaAtual] = useState(1)
+    const navigate = useNavigate()
 
     useEffect(() => {
         async function carregarUsuarios() {
@@ -386,7 +388,19 @@ function Dashboard() {
 
                                     const nomeCompleto = `${usuario.firstName} ${usuario.lastName}`
 
-                                    return (<tr key={usuario.id}>
+                                    return (<tr
+                                        key={usuario.id}
+                                        className="usuario-linha"
+                                        tabIndex={0}
+                                        role="link"
+                                        aria-label={`Ver detalhes de ${nomeCompleto}`}
+                                        onClick={() => navigate(`/users/${usuario.id}`)}
+                                        onKeyDown={(event) => {
+                                            if (event.key === 'Enter') {
+                                                navigate(`/users/${usuario.id}`)
+                                            }
+                                        }}
+                                    >
                                         <td>
                                             <img
                                                 src={usuario.image}
