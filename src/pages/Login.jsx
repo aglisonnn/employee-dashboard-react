@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import CampoLogin from '../components/CampoLogin';
 import { useNavigate } from 'react-router';
+import '../Login.css';
 
 function Login() {
 
@@ -35,30 +36,34 @@ function Login() {
     }
 
     return (
-        <main>
+        <main className="login-page">
+            <section className="login-card" aria-labelledby="login-titulo">
+                <header className="login-header">
+                    <h1 id="login-titulo">Login</h1>
+                    <p>Acesse o painel de usuários</p>
+                </header>
 
-            <h1>Login</h1>
+                <form className="login-form" onSubmit={enviarFormulario}>
+                    <CampoLogin
+                        id="email"
+                        tipo="email"
+                        rotulo="Email"
+                        valor={email}
+                        aoMudar={setEmail}
+                    />
+                    <CampoLogin
+                        id="senha"
+                        tipo="password"
+                        rotulo="Senha"
+                        valor={senha}
+                        aoMudar={setSenha}
+                    />
 
-            <form onSubmit={enviarFormulario}>
-                <CampoLogin
-                    id="email"
-                    tipo="email"
-                    rotulo="Email"
-                    valor={email}
-                    aoMudar={setEmail}
-                />
-                <CampoLogin
-                    id="senha"
-                    tipo="password"
-                    rotulo="Senha"
-                    valor={senha}
-                    aoMudar={setSenha}
-                />
+                    {error && <p className="login-error" role="alert">{error}</p>}
 
-                {error && <p role="alert">{error}</p>}
-
-                <button type="submit">Entrar</button>
-            </form>
+                    <button type="submit">Entrar</button>
+                </form>
+            </section>
         </main>
     )
 }
