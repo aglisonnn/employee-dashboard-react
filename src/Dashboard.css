@@ -59,6 +59,40 @@
   font-size: 2rem;
 }
 
+.dashboard-cabecalho {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dashboard-cabecalho h1 {
+  margin: 0;
+}
+
+.dashboard-voltar {
+  padding: 8px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  background-color: white;
+  color: #1f2937;
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.dashboard-voltar:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+}
+
+.dashboard-voltar:focus-visible {
+  outline: 3px solid #bfdbfe;
+  outline-offset: 2px;
+}
+
 .tabela-container {
   width: 100%;
   overflow-x: auto;
