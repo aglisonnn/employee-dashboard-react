@@ -1,6 +1,6 @@
 function CampoLogin({ id, rotulo, tipo, valor, aoMudar }) {
   return (
-    <div>
+    <div className="campo-login">
       <label htmlFor={id}>{rotulo}</label>
       <input
         type={tipo}
