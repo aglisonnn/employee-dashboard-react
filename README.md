@@ -156,11 +156,17 @@ A tela de Login foi inspirada no componente [Form by alexruix](https://uiverse.i
 
 ## Screenshots
 
-<!-- ![Tela de Login](docs/screenshots/login.png) -->
+![Tela de Login vazia](docs/screenshots/LoginVazio.jpeg)
 
-<!-- ![Dashboard](docs/screenshots/dashboard.png) -->
+![Tela de Login preenchida](docs/screenshots/LoginPreenchido.jpeg)
 
-<!-- ![Detalhes do usuário](docs/screenshots/user-details.png) -->
+![Dashboard](docs/screenshots/listaUsers.jpeg)
+
+![Detalhes do usuário](docs/screenshots/detalhes.jpeg)
+
+![Gráfico barra e filtros](docs/screenshots/FiltrosGraficoBarra.jpeg)
+
+![Título e Gráfico pizza](docs/screenshots/TituloGraficoPizza.jpeg)
 
 ## API
 
