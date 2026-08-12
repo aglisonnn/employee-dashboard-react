@@ -37,7 +37,22 @@ function Dashboard() {
     }, [])
 
     if (carregando) {
-        return <p>Carregando usuários...</p>
+        return (
+            <main
+                className="carregamento-pagina"
+                aria-live="polite"
+                aria-busy="true"
+            >
+                <section className="carregamento-card">
+                    <span
+                        className="carregamento-spinner"
+                        aria-hidden="true"
+                    />
+                    <h1>Carregando usuários</h1>
+                    <p>Aguarde enquanto buscamos os dados do dashboard.</p>
+                </section>
+            </main>
+        )
     }
 
     if (error) {
