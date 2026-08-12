@@ -204,3 +204,70 @@
   outline: 3px solid #2563eb;
   outline-offset: -3px;
 }
+
+.graficos {
+  margin-bottom: 32px;
+}
+
+.graficos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.grafico-card {
+  min-width: 0;
+  padding: 20px;
+  background-color: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 6%);
+}
+
+.grafico-card-largo {
+  grid-column: span 2;
+}
+
+.grafico-card h3 {
+  margin: 0 0 16px;
+  font-size: 1rem;
+}
+
+.grafico-conteudo {
+  width: 100%;
+  height: 320px;
+}
+
+.grafico-scroll {
+  width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-bottom: 8px;
+}
+
+.grafico-scroll:focus-visible {
+  outline: 3px solid #2563eb;
+  outline-offset: 3px;
+}
+
+.grafico-empresa {
+  height: 320px;
+}
+
+@media (max-width: 768px) {
+  .graficos-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .grafico-card-largo {
+    grid-column: auto;
+  }
+
+  .grafico-conteudo {
+    height: 280px;
+  }
+
+  .grafico-empresa {
+    height: 280px;
+  }
+}
