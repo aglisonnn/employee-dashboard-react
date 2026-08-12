@@ -17,7 +17,7 @@ import {
     criarMediaIdadePorGenero,
 } from '../utils/chartData'
 
-const CORES_GENERO = ['#2563eb', '#ec4899', '#8b5cf6']
+const CORES_GENERO = ['#ec4899', '#2563eb', '#8b5cf6']
 
 function GraficosUsuarios({ usuarios }) {
     const dadosGenero = criarDadosPorGenero(usuarios)
